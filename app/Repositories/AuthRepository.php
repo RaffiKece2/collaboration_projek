@@ -2,6 +2,7 @@
     namespace App\Repositories;
 
     use App\Models\User;
+    use App\Models\StatusAkun;
 
 
     class AuthRepository {
@@ -17,6 +18,8 @@
                 'status' => 'aktif'
                 
                 ];
+
+                
 
 
             return User::create($getInput);
@@ -37,8 +40,14 @@
                 
                 ];
 
+            
+            $user = User::create($getInput);
 
-            return User::create($getInput);
+
+            return StatusAkun::create([
+
+                'user_id' => $user->id
+            ]) ;
 
 
         }
@@ -55,6 +64,14 @@
             return User::find($id);
 
         }
+
+
+        public function akunPending() {
+
+            return StatusAkun::with('user')->get();
+
+        }
+
 
 
     }

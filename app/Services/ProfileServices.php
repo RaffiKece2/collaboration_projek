@@ -2,7 +2,7 @@
 
     namespace App\Services;
 
-    use App\Repository\AuthRepository;
+    use App\Repositories\AuthRepository;
 
 
     class ProfileServices {

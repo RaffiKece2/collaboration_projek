@@ -19,6 +19,12 @@
 
         }
 
+        public function akun_pending() {
+
+            return $this->authRepository->akunPending();
+
+        }
+
 
         public function tambah_akun(array $data) {
 
@@ -83,6 +89,20 @@
             
             $data_user->password = Hash::make($data['password']);
             $data_user->save();
+
+            return $data_user;
+
+        }
+
+        public function izin_masuk($id) {
+
+            $data_user = $this->authRepository->getAkunById($id);
+
+            $data_user->update([
+
+                'status' => 'aktif'
+
+            ]);
 
             return $data_user;
 

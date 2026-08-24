@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\AuthServices;
 use Illuminate\Http\Request;
 
 use App\Services\ProfileServices;
+
 
 
 
@@ -12,21 +14,26 @@ class dashboardController extends Controller
 {
 
     protected ProfileServices $profileServices;
+    protected AuthServices $authServices;
 
-    public function __construct(ProfileServices $profileServices) {
+    public function __construct(ProfileServices $profileServices, AuthServices $authServices) {
 
         $this->profileServices = $profileServices;
+        $this->authServices = $authServices;
 
     }
 
     public function dashboard(Request $request) {
 
         $user = $request->user();
+       
+        $akunPending = $this->authServices->akun_pending();
 
         return response()->json([
 
             'ok' => true,
-            'user' => $user
+            'user' => $user,
+            'akunPending' => $akunPending
             
 
         ]);
@@ -59,7 +66,22 @@ class dashboardController extends Controller
         return response()->json([
 
             'ok' => true,
-            'user' => $user
+            'user' => $user,
+
+        ]);
+
+    }
+
+
+    public function izinMasuk($id) {
+
+        $this->authServices->izin_masuk($id);
+
+
+        return response()->json([
+
+            'status' => true,
+            'pesan' => 'akun berhasil diizinkan'
 
         ]);
 

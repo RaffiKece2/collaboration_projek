@@ -20,6 +20,13 @@
 
     </form>
 
+    <p id="notif"></p>
+
+
+    <div id="akunPending">
+
+    </div>
+
 
     @vite('resources/js/dashboard.js')
     

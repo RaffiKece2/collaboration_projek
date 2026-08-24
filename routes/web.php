@@ -78,6 +78,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::patch('/change_profile', [dashboardController::class, 'changeFoto']);
 
     Route::post('/logout', [AuthController::class, 'logout']);
+
+    Route::middleware('role:Admin')->group(function () {
+
+        Route::patch('/status_akun/{id}', [dashboardController::class, 'izinMasuk']);
+
+
+    });
 });
 
 

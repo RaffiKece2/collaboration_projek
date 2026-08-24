@@ -6,6 +6,8 @@
     use Illuminate\Notifications\Notifiable;
     use Laravel\Sanctum\HasApiTokens;
 
+    use App\Models\StatusAkun;
+
 
     class User extends Authenticatable {
 
@@ -22,6 +24,13 @@
             'status'
 
         ];
+
+
+        public function akun_pending() {
+
+            return $this->hasMany(StatusAkun::class);
+
+        }
 
     }
 
