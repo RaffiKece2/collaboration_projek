@@ -3,6 +3,8 @@
     namespace App\Services;
 
     use App\Repositories\AuthRepository;
+    use App\Repositories\SiswaRepository;
+    use App\Repositories\GuruRepository;
 
     use Illuminate\Support\Facades\Hash;
     use Illuminate\Support\Facades\Storage;
@@ -13,9 +15,15 @@
 
         protected AuthRepository $authRepository;
 
-        public function __construct(AuthRepository $authRepository) {
+        protected SiswaRepository $siswaRepository;
+
+        protected GuruRepository $guruRepository;
+
+        public function __construct(AuthRepository $authRepository, SiswaRepository $siswaRepository, GuruRepository $guruRepository) {
 
             $this->authRepository = $authRepository;
+            $this->siswaRepository = $siswaRepository;
+            $this->guruRepository = $guruRepository;
 
         }
 
@@ -36,7 +44,22 @@
 
             }
 
-            return $this->authRepository->daftarAkun($data);
+            if ($data['role'] == 'Siswa') {
+
+                $user = $this->authRepository->daftarAkun($data);
+
+                return $this->siswaRepository->tambahSiswa($user->id);
+
+            }
+
+            if ($data['role'] == 'Guru') {
+
+                $user = $this->authRepository->daftarAkun($data);
+
+                return $this->guruRepository->tambahGuru($user->id);
+
+            }
+
 
             
         }

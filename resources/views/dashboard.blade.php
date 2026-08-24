@@ -23,7 +23,8 @@
     <p id="notif"></p>
 
 
-    <div id="akunPending">
+    <div id="isiData">
+
 
     </div>
 

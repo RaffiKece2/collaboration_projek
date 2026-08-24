@@ -62,12 +62,6 @@ cancelFoto.addEventListener('click', () => {
 
 
 
-
-
-
-
-
-
 startPassword.addEventListener('click', () => {
 
     changeModel.showModal();

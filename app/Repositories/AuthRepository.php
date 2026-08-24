@@ -43,11 +43,13 @@
             
             $user = User::create($getInput);
 
-
-            return StatusAkun::create([
+            StatusAkun::create([
 
                 'user_id' => $user->id
             ]) ;
+
+
+            return $user;
 
 
         }

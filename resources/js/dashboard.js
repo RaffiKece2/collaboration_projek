@@ -18,21 +18,45 @@ if (jawaban.ok) {
 
     console.log(jawaban.akunPending);
 
+    if (jawaban.user.role == 'Guru') {
+        
+        jawaban.siswa.forEach((siswa) => {
+
+            const halaman = document.getElementById('isiData');
+
+            halaman.innerHTML = `
+
+                <div>
+
+                    <h3>${siswa.user.name}</h3>
+                    <p>${siswa.user.email}</p>
+
+                    <button>edit</button>
+                    <button>detail</button>
+                    <button>hapus</button>
+                
+                </div>
+
+
+            `
+        })
+    }
+
     if (jawaban.user.role == 'Admin') {
         
-    jawaban.akunPending.forEach((akun) => {
+        jawaban.akunPending.forEach((akun) => {
 
-        const halaman = document.getElementById('akunPending');
+            const halaman = document.getElementById('isiData');
 
-        halaman.innerHTML = `
+            halaman.innerHTML = `
 
-        <div>
-            <h3>${akun.user.name}</h3>
-            <p>${akun.user.email}</p>
+            <div>
+                <h3>${akun.user.name}</h3>
+                <p>${akun.user.email}</p>
 
-            <button class="izinMasuk" data-user-id="${akun.user.id}">Aktif</button>
-        </div>
-        `
+                <button class="izinMasuk" data-user-id="${akun.user.id}">Aktif</button>
+            </div>
+            `
 
         document.querySelectorAll('.izinMasuk').forEach((button) => {
 
