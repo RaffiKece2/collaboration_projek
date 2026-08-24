@@ -1,14 +1,12 @@
 <?php
-    namespace App\Repository;
+    namespace App\Repositories;
 
     use App\Models\User;
 
 
     class AuthRepository {
 
-        public function daftarAkun(array $data) {
-
-            if ($data['role'] == 'Admin' || $data['role'] == 'SuperAdmin') {
+        public function daftarAkunAdmin(array $data) {
 
             $getInput = [
 
@@ -21,10 +19,13 @@
                 ];
 
 
+            return User::create($getInput);
 
-             
 
-            }
+        }
+
+
+        public function daftarAkun(array $data) {
 
             $getInput = [
 
@@ -34,19 +35,14 @@
                 'role' => $data['role'],
                 'status' => 'pending'
                 
-            ];
+                ];
+
 
             return User::create($getInput);
 
 
-            
-
-            
-
-
-           
-
         }
+
 
         public function getAkunByEmail($email) {
 

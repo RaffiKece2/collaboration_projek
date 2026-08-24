@@ -29,14 +29,23 @@ loginPage.addEventListener('submit', async function (e) {
 
     const jawaban = await response.json();
 
-    if (jawaban.ok && jawaban.data.user.status == "aktif") {
-        
-        localStorage.setItem('token',jawaban.token);
-        document.getElementById('notif').textContent = "login berhasil!!"
+    if (jawaban.ok) {
 
-        window.location.href = '/dashboard_siswa';
+        if (jawaban.data.status == "aktif") {
+            
+            localStorage.setItem('token',jawaban.token);
+            document.getElementById('notif').textContent = "login berhasil!!"
+
+            window.location.href = '/dashboard_siswa';
+
+        }else {
+            document.getElementById('notif').textContent = "akun anda masih diproses"
+        }
+        
         
     }else {
+
+        document.getElementById('notif').textContent = "akun anda masih diproses oleh admin"
 
         if (jawaban.errors?.email) {
 

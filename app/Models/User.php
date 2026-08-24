@@ -18,7 +18,8 @@
             'email',
             'password',
             'role',
-            'gambar'
+            'gambar',
+            'status'
 
         ];
 

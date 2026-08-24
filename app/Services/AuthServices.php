@@ -2,7 +2,7 @@
 
     namespace App\Services;
 
-    use App\Repository\AuthRepository;
+    use App\Repositories\AuthRepository;
 
     use Illuminate\Support\Facades\Hash;
     use Illuminate\Support\Facades\Storage;
@@ -24,8 +24,15 @@
 
             $data['password'] = Hash::make($data['password']);
 
+            if ($data['role'] == 'Admin' || $data['role'] == 'SuperAdmin') {
+
+                return $this->authRepository->daftarAkunAdmin($data);
+
+            }
+
             return $this->authRepository->daftarAkun($data);
 
+            
         }
 
         public function daftar_akun(array $data) {
