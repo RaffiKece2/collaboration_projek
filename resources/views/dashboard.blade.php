@@ -43,6 +43,27 @@
 
     </div>
 
+    <dialog id="modelSiswa">
+
+        <h1>Edit Siswa</h1>
+
+        <p>Nama: </p>
+        <input placeholder="Nama..." type="text">
+
+        <p>Kelas: </p>
+        <input placeholder="Kelas..." type="text">
+
+
+
+        <button class="batalSiswa">batal</button>
+        <button>Edit Siswa</button>
+
+
+
+    </dialog>
+
+
+
 
     @vite('resources/js/dashboard.js')
     

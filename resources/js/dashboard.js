@@ -33,7 +33,7 @@ if (jawaban.ok) {
                     <p> Email: ${siswa.user.email}</p>
                     <p> Kelas: ${siswa.user.kelas}</p>
 
-                    <button>edit</button>
+                    <button class="editSiswa" type="button" data-siswa-id="${siswa.user.id}">edit</button>
                     <button>detail</button>
                     <button>hapus</button>
                 
@@ -41,7 +41,37 @@ if (jawaban.ok) {
 
 
             `
+
+            const editSiswa = document.querySelectorAll('.editSiswa');
+
+            const siswaModel = document.getElementById('modelSiswa');
+
+            const batal = document.querySelectorAll('.batalSiswa');
+
+            editSiswa.forEach((button) => {
+
+                button.addEventListener('click',  () => {
+
+                    const siswaId = button.dataset.siswaId;
+
+                    siswaModel.showModal();
+
+
+                })
+
+            })
+
+            batal.forEach((cancel) => {
+
+                cancel.addEventListener('click', () => {
+
+                    siswaModel.close();
+
+                })
+
+            })
         })
+
     }
 
     if (jawaban.user.role == 'Admin') {
