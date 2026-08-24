@@ -21,7 +21,7 @@
 
         public function isiGuru() {
 
-            return Guru::with('siswa')->get();
+            return Guru::with('user')->get();
 
         }
 

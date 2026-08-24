@@ -22,9 +22,24 @@
 
     <p id="notif"></p>
 
+    <h3 id="anggotaPending"></h3>
+
+    <div id="isiPending">
+
+    </div>
+
+
+    <h3 id="anggotaSiswa"></h3>
+
 
     <div id="isiData">
 
+
+    </div>
+
+    <h3 id="anggotaGuru"></h3>
+
+    <div id="isiGuru">
 
     </div>
 

@@ -26,7 +26,8 @@ class RegisterRequest extends FormRequest
 
             'nama' => 'required|string|min:5',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required'
+            'password' => 'required',
+            'kelas' => 'required|integer'
 
             //
         ];
@@ -43,7 +44,9 @@ class RegisterRequest extends FormRequest
             'email.required' => 'email harus diisi',
             'email.email' => 'email anda salah',
             'email.unique' => 'email anda sudah ada',
-            'password.required' => 'password harus diisi'
+            'password.required' => 'password harus diisi',
+            'kelas.required' => 'kelas harus diisi',
+            'kelas.integer' => 'kelas harus berupa angka'
 
         ];
 

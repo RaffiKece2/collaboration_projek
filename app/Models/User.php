@@ -21,7 +21,8 @@
             'password',
             'role',
             'gambar',
-            'status'
+            'status',
+            'kelas'
 
         ];
 
@@ -35,6 +36,12 @@
         public function siswa() {
 
             return $this->hasMany(Siswa::class);
+
+        }
+
+        public function guru() {
+
+            return $this->hasMany(Guru::class);
 
         }
 

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 
 use App\Services\ProfileServices;
 use App\Services\SiswaServices;
+use App\Services\GuruServices;
 
 
 
@@ -16,14 +17,16 @@ class dashboardController extends Controller
 
     protected ProfileServices $profileServices;
     protected AuthServices $authServices;
+    protected GuruServices $guruServices;
 
     protected SiswaServices $siswaServices;
 
-    public function __construct(ProfileServices $profileServices, AuthServices $authServices, SiswaServices $siswaServices) {
+    public function __construct(ProfileServices $profileServices, AuthServices $authServices, SiswaServices $siswaServices, GuruServices $guruServices) {
 
         $this->profileServices = $profileServices;
         $this->authServices = $authServices;
         $this->siswaServices = $siswaServices;
+        $this->guruServices = $guruServices;
 
     }
 
@@ -31,16 +34,19 @@ class dashboardController extends Controller
 
         $user = $request->user();
 
+        $guru = [];
+        
         $akunPending = [];
        
         if ($user->role == 'Admin') {
              $akunPending = $this->authServices->akun_pending();
+             $guru = $this->guruServices->isi_guru();
 
         }
 
         $siswa = [];
 
-        if ($user->role == 'Guru') {
+        if ($user->role == 'Guru' || $user->role == 'Admin') {
 
             $siswa = $this->siswaServices->isi_siswa();
 
@@ -52,7 +58,8 @@ class dashboardController extends Controller
             'ok' => true,
             'user' => $user,
             'akunPending' => $akunPending,
-            'siswa' => $siswa
+            'siswa' => $siswa,
+            'guru' => $guru
             
 
         ]);

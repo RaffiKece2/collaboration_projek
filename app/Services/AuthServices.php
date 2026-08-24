@@ -127,6 +127,12 @@
 
             ]);
 
+            if ($data_user->status == 'aktif') {
+
+                $data_pending = $this->authRepository->getStatus($data_user->id);
+                $data_pending->delete();
+            }
+
             return $data_user;
 
         }

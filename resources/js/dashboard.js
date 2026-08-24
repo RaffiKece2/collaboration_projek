@@ -18,18 +18,20 @@ if (jawaban.ok) {
 
     console.log(jawaban.akunPending);
 
-    if (jawaban.user.role == 'Guru') {
+    if (jawaban.user.role == 'Guru' || jawaban.user.role == 'Admin') {
         
         jawaban.siswa.forEach((siswa) => {
 
+
             const halaman = document.getElementById('isiData');
 
-            halaman.innerHTML = `
+            halaman.innerHTML += `
 
                 <div>
 
-                    <h3>${siswa.user.name}</h3>
-                    <p>${siswa.user.email}</p>
+                    <h3>Name: ${siswa.user.name}</h3>
+                    <p> Email: ${siswa.user.email}</p>
+                    <p> Kelas: ${siswa.user.kelas}</p>
 
                     <button>edit</button>
                     <button>detail</button>
@@ -43,14 +45,45 @@ if (jawaban.ok) {
     }
 
     if (jawaban.user.role == 'Admin') {
+
+
+        document.getElementById('anggotaSiswa').textContent = "Anggota Siswa: "
+        const judul = document.getElementById('anggotaPending').textContent = "Akun Pending: "
+
+
+        console.log(jawaban.guru);
+
+        jawaban.guru.forEach((guru) => {
+
+            document.getElementById('anggotaGuru').textContent = "Anggota Guru: "
+
+            const halamanGuru = document.getElementById('isiGuru');
+
+            halamanGuru.innerHTML += `
+
+                <div>
+
+                    <h3>${guru.user.name}</h3>
+                    <p>${guru.user.email}</p>
+
+                    <button>Detail</button>
+                    <button>Edit</button>
+                    <button>Hapus</button>
+
+
+                </div>
+            
+            `
+
+        })
         
         jawaban.akunPending.forEach((akun) => {
 
-            const halaman = document.getElementById('isiData');
+            const halaman = document.getElementById('isiPending');
 
-            halaman.innerHTML = `
+            halaman.innerHTML += `
 
-            <div>
+            <div class="akun-pending" data-user-id="${akun.user.id}">
                 <h3>${akun.user.name}</h3>
                 <p>${akun.user.email}</p>
 
@@ -63,6 +96,15 @@ if (jawaban.ok) {
             button.addEventListener('click', async function () {
 
                 const userId = button.dataset.userId
+
+                const akunElemen = document.querySelector(`.akun-pending[data-user-id="${userId}"]`);
+    
+
+                if (akunElemen) {
+                    akunElemen.remove();
+                    judul.remove();
+                    
+                }
 
                 const responseIzin = await fetch(`/status_akun/${userId}`, {
 

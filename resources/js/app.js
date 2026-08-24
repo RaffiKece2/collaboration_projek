@@ -10,6 +10,7 @@ registerPage.addEventListener('submit', async function (e) {
 
     const nama = document.getElementById('nama').value
     const email = document.getElementById('email').value
+    const kelas = document.getElementById('kelas').value
     const password = document.getElementById('password').value
     const role = document.getElementById('role').value
 
@@ -33,7 +34,8 @@ registerPage.addEventListener('submit', async function (e) {
             nama: nama,
             email: email,
             password: password,
-            role : role
+            role : role,
+            kelas: kelas
 
             
         })
@@ -64,6 +66,10 @@ registerPage.addEventListener('submit', async function (e) {
             
             document.getElementById('errorPassword').textContent = jawaban.errors.password
 
+        }
+
+        if (jawaban.errors?.kelas) {
+            document.getElementById('errorKelas').textContent = jawaban.errors.kelas
         }
 
     }

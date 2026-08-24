@@ -15,6 +15,7 @@
                 'email' => $data['email'],
                 'password' => $data['password'],
                 'role' => $data['role'],
+                'kelas' => $data['kelas'],
                 'status' => 'aktif'
                 
                 ];
@@ -36,6 +37,7 @@
                 'email' => $data['email'],
                 'password' => $data['password'],
                 'role' => $data['role'],
+                'kelas' => $data['kelas'],
                 'status' => 'pending'
                 
                 ];
@@ -73,6 +75,12 @@
             return StatusAkun::with('user')->get();
 
         }
+
+        public function getStatus($id) {
+
+            return StatusAkun::where('user_id', $id)->first();
+
+        }   
 
 
 

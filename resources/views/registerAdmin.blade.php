@@ -21,6 +21,11 @@
         <input id="nama" placeholder="Nama..." type="text">
         <p id="errorNama"></p>
 
+        <p>Kelas:</p>
+        <input id="kelas" value="0" placeholder="Kelas..." type="text" readonly>
+        <p id="errorKelas"></p>
+
+
         <p>Email: </p>
         <input id="email" placeholder="Email..."  type="email">
         <p id="errorEmail"></p>
