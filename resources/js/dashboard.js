@@ -19,12 +19,78 @@ if (jawaban.ok) {
     console.log(jawaban.akunPending);
 
     if (jawaban.user.role == 'Guru' || jawaban.user.role == 'Admin') {
-        
-        jawaban.siswa.forEach((siswa) => {
+
+        const cariSiswa = document.getElementById('cariSiswa');
+
+        const halaman = document.getElementById('isiData');
 
 
-            const halaman = document.getElementById('isiData');
+        halaman.addEventListener('click', (e) => {
 
+    const button = e.target.closest('button');
+
+    if (!button) return;
+
+    const siswaId = button.dataset.siswaId;
+
+    if (button.classList.contains('editSiswa')) {
+
+        console.log('EDIT:', siswaId);
+
+        siswaModel.showModal();
+
+    }
+
+    if (button.classList.contains('detailSiswa')) {
+
+        console.log('DETAIL:', siswaId);
+
+        const dataSiswa = jawaban.siswa.find((siswa) => {
+            return siswa.user.id == siswaId;
+        });
+
+        if (!dataSiswa) return;
+
+        document.getElementById('namaSiswa').textContent =
+            `Nama: ${dataSiswa.user.name}`;
+
+        document.getElementById('emailSiswa').textContent =
+            `Email: ${dataSiswa.user.email}`;
+
+        document.getElementById('kelasSiswa').textContent =
+            `Kelas: ${dataSiswa.user.kelas}`;
+
+        document.getElementById('statusSiswa').textContent =
+            `Status: ${dataSiswa.user.status}`;
+
+        document.getElementById('profileSiswa').src =
+            `storage/${dataSiswa.user.gambar}`;
+
+        showDetail.showModal();
+    }
+
+    if (button.classList.contains('hapusSiswa')) {
+
+        console.log('HAPUS:', siswaId);
+
+        hapusModal.showModal();
+
+        // gunakan siswaId di sini untuk request DELETE
+    }
+
+});
+
+
+
+        function renderSiswa(data) {
+
+
+
+            halaman.innerHTML = "";
+
+
+            data.forEach((siswa) => {
+                
             halaman.innerHTML += `
 
                 <div>
@@ -41,7 +107,27 @@ if (jawaban.ok) {
 
 
             `
+
+
             })
+
+        }
+
+        cariSiswa.addEventListener('input', function () {
+
+            const keyword = this.value.toLowerCase();
+
+            const hasil = jawaban.siswa.filter((siswa) => {
+
+                return siswa.user.name.toLowerCase().includes(keyword)
+            });
+
+            renderSiswa(hasil)
+        })
+        
+            renderSiswa(jawaban.siswa)
+
+            
 
             
             const editSiswa = document.querySelectorAll('.editSiswa');
@@ -51,12 +137,19 @@ if (jawaban.ok) {
 
             const siswaModel = document.getElementById('modelSiswa');
 
-            const batal = document.querySelectorAll('.batalSiswa');
+            const batal = document.getElementById('batalSiswa');
 
             const detailSiswa = document.querySelectorAll('.detailSiswa');
             const showDetail = document.getElementById('showDetailSiswa');
 
             const tutupSiswa = document.getElementById('tutupSiswa')
+
+
+            batal.addEventListener('click', () => {
+
+                siswaModel.close();
+            })
+            
 
 
 

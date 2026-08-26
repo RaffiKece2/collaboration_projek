@@ -59,7 +59,7 @@
 
         </form>
 
-        <button class="batalSiswa">batal</button>
+        <button type="button" id="batalSiswa">batal</button>
 
     </dialog>
 
