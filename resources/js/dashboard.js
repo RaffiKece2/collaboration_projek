@@ -25,7 +25,7 @@ if (jawaban.ok) {
         const halaman = document.getElementById('isiData');
 
 
-        halaman.addEventListener('click', (e) => {
+        halaman.addEventListener('click',  async (e) => {
 
     const button = e.target.closest('button');
 
@@ -38,6 +38,41 @@ if (jawaban.ok) {
         console.log('EDIT:', siswaId);
 
         siswaModel.showModal();
+
+        const responseEdit = await fetch(`/siswa_edit/${siswaId}`, {
+
+                            method: 'PATCH',
+
+                            headers: {
+                        
+                                'Content-Type' : 'application/json',
+                                'Accept' : 'application/json',
+
+                                'X-CSRF-TOKEN' : document.querySelector('meta[name="csrf-token"]').content,
+
+                                'Authorization' : `Bearer ${token}`
+
+                            },
+
+                            body : JSON.stringify({
+
+                                nama: nama_edit,
+                                kelas: kelas_edit
+
+                            })
+
+                        });
+
+                const jawabanEdit = await responseEdit.json();
+
+                if (jawabanEdit.ok) {
+
+                    document.getElementById('notif').textContent = "siswa berhasil diubah"
+
+                }else {
+
+                    document.getElementById('notif').textContent = "siswa gagal diedit"
+                }
 
     }
 
@@ -74,6 +109,33 @@ if (jawaban.ok) {
         console.log('HAPUS:', siswaId);
 
         hapusModal.showModal();
+
+        const responseHapus = await fetch(`/hapus_siswa/${siswaId}`, {
+
+                            method: 'DELETE',
+
+                            headers: {
+
+                                'Accept' : 'application/json',
+
+                                'Authorization' : `Bearer ${token}`,
+
+                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                            }
+
+
+                        });
+
+                        const jawabanHapus = await responseHapus.json();
+
+
+                        if (jawabanHapus.ok) {
+
+                            document.getElementById('notif').textContent = "siswa berhasil dihapus"
+                        }else {
+
+                            document.getElementById('notif').textContent = "siswa gagal dihapus"
+                        }
 
         // gunakan siswaId di sini untuk request DELETE
     }
