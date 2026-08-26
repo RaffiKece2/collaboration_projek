@@ -13,6 +13,8 @@
 
     <h2 id="judul"></h2>
 
+    <input id="cariSiswa" placeholder="Cari Siswa..." type="text">
+
     <form action="/profile">
 
         <button>Profile</button>
