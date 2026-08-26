@@ -82,6 +82,15 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('role:Admin')->group(function () {
 
         Route::patch('/status_akun/{id}', [dashboardController::class, 'izinMasuk']);
+        Route::patch('/siswa_edit/{id}', [dashboardController::class, 'editSiswa']);
+
+
+    });
+
+    Route::middleware('role:Guru')->group(function () {
+
+        Route::patch('/siswa_edit/{id}', [dashboardController::class, 'editSiswa']);
+        Route::delete('/hapus_siswa/{id}', [dashboardController::class, 'hapusSiswa']);
 
 
     });

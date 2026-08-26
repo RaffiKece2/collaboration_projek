@@ -112,5 +112,31 @@ class dashboardController extends Controller
         ]);
 
     }
+
+
+    public function editSiswa($id, Request $request) {
+
+        $this->siswaServices->edit_siswa($id, $request->all());
+
+
+        return response()->json([
+
+            'ok' => true
+
+        ]);
+
+    }
+
+    public function hapusSiswa($id) {
+
+        $this->siswaServices->hapus_siswa($id);
+
+        return response()->json([
+
+            'ok' => true
+
+        ]);
+
+    }
     //
 }

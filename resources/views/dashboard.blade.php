@@ -45,19 +45,46 @@
 
     <dialog id="modelSiswa">
 
-        <h1>Edit Siswa</h1>
+        <form id="editNow">
+            <h1>Edit Siswa</h1>
 
-        <p>Nama: </p>
-        <input placeholder="Nama..." type="text">
+            <p>Nama: </p>
+            <input id="nama" placeholder="Nama..." type="text">
 
-        <p>Kelas: </p>
-        <input placeholder="Kelas..." type="text">
+            <p>Kelas: </p>
+            <input id="kelas" placeholder="Kelas..." type="text">
+            <button  type="submit">Edit Siswa</button>
 
-
+        </form>
 
         <button class="batalSiswa">batal</button>
-        <button>Edit Siswa</button>
 
+    </dialog>
+
+
+    <dialog id="showHapusModal">
+
+        <p>Apakah anda yakin ingin menghapus siswa?</p>
+
+        <button id="batalHapus">Batal</button>
+
+        <form id="startHapus">
+
+            <button type="submit">Hapus</button>
+
+        </form>
+
+    </dialog>
+
+    <dialog id="showDetailSiswa">
+
+        <img id="profileSiswa" alt="profile" width="100px" height="100px">
+        <h1 id="namaSiswa"></h1>
+        <p id="emailSiswa"></p>
+        <p id="kelasSiswa"></p>
+        <p id="statusSiswa"></p>
+
+        <button id="tutupSiswa">Tutup</button>
 
 
     </dialog>
