@@ -163,7 +163,8 @@ if (jawaban.ok) {
 
                     <button class="editSiswa" type="button" data-siswa-id="${siswa.user.id}">edit</button>
                     <button class="detailSiswa" type="sumbit" data-siswa-id="${siswa.user.id}">detail</button>
-                    <button class="hapusSiswa" type="button" data-siswa-id="${siswa.user.id}">hapus</button>
+                    <button class="hapusSiswa" type="button" data-siswa-id="${siswa.user.id}">hapus</button>4
+                    
                 
                 </div>
 
